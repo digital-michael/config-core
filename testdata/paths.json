@@ -1,0 +1,561 @@
+{
+ "about": "The shared test table for the folder rule. Copied into the editor extension and the stack scripts; datum-core/scripts/check-path-fixtures.sh fails when a copy differs. Windows cases are not verified on Windows.",
+ "cases": [
+  {
+   "name": "darwin: config default",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/home/u/.config/photon-datum"
+  },
+  {
+   "name": "darwin: data default",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "data",
+   "parts": [],
+   "want": "/home/u/.local/share/photon-datum"
+  },
+  {
+   "name": "darwin: state default",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [],
+   "want": "/home/u/.local/state/photon-datum"
+  },
+  {
+   "name": "darwin: config xdg",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {
+    "XDG_CONFIG_HOME": "/x/c"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/x/c/photon-datum"
+  },
+  {
+   "name": "darwin: data xdg",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {
+    "XDG_DATA_HOME": "/x/d"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "data",
+   "parts": [],
+   "want": "/x/d/photon-datum"
+  },
+  {
+   "name": "darwin: state xdg",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {
+    "XDG_STATE_HOME": "/x/s"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [],
+   "want": "/x/s/photon-datum"
+  },
+  {
+   "name": "darwin: direct beats xdg",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {
+    "DATUM_CONFIG_DIR": "/direct",
+    "XDG_CONFIG_HOME": "/x/c"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/direct"
+  },
+  {
+   "name": "darwin: direct data",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {
+    "DATUM_DATA_DIR": "/d"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "data",
+   "parts": [
+    "ledger",
+    "ledger.db"
+   ],
+   "want": "/d/ledger/ledger.db"
+  },
+  {
+   "name": "darwin: direct state",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {
+    "DATUM_STATE_DIR": "/s"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [
+    "logs"
+   ],
+   "want": "/s/logs"
+  },
+  {
+   "name": "darwin: another kind's xdg is not used",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {
+    "XDG_DATA_HOME": "/x/d"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/home/u/.config/photon-datum"
+  },
+  {
+   "name": "darwin: the windows variables mean nothing here",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {
+    "APPDATA": "C:\\a"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/home/u/.config/photon-datum"
+  },
+  {
+   "name": "darwin: a component below the root",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "data",
+   "parts": [
+    "ledger"
+   ],
+   "want": "/home/u/.local/share/photon-datum/ledger"
+  },
+  {
+   "name": "darwin: a file below a component",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [
+    "logs",
+    "litellm.log"
+   ],
+   "want": "/home/u/.local/state/photon-datum/logs/litellm.log"
+  },
+  {
+   "name": "darwin: a standalone product has its own root",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "ledger",
+    "env_prefix": "LEDGER_"
+   },
+   "kind": "data",
+   "parts": [
+    "ledger.db"
+   ],
+   "want": "/home/u/.local/share/ledger/ledger.db"
+  },
+  {
+   "name": "darwin: a standalone product's own variable",
+   "goos": "darwin",
+   "home": "/home/u",
+   "env": {
+    "LEDGER_DATA_DIR": "/led",
+    "DATUM_DATA_DIR": "/other"
+   },
+   "layout": {
+    "root": "ledger",
+    "env_prefix": "LEDGER_"
+   },
+   "kind": "data",
+   "parts": [
+    "ledger.db"
+   ],
+   "want": "/led/ledger.db"
+  },
+  {
+   "name": "linux: config default",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/home/u/.config/photon-datum"
+  },
+  {
+   "name": "linux: data default",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "data",
+   "parts": [],
+   "want": "/home/u/.local/share/photon-datum"
+  },
+  {
+   "name": "linux: state default",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [],
+   "want": "/home/u/.local/state/photon-datum"
+  },
+  {
+   "name": "linux: config xdg",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {
+    "XDG_CONFIG_HOME": "/x/c"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/x/c/photon-datum"
+  },
+  {
+   "name": "linux: data xdg",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {
+    "XDG_DATA_HOME": "/x/d"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "data",
+   "parts": [],
+   "want": "/x/d/photon-datum"
+  },
+  {
+   "name": "linux: state xdg",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {
+    "XDG_STATE_HOME": "/x/s"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [],
+   "want": "/x/s/photon-datum"
+  },
+  {
+   "name": "linux: direct beats xdg",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {
+    "DATUM_CONFIG_DIR": "/direct",
+    "XDG_CONFIG_HOME": "/x/c"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/direct"
+  },
+  {
+   "name": "linux: direct data",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {
+    "DATUM_DATA_DIR": "/d"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "data",
+   "parts": [
+    "ledger",
+    "ledger.db"
+   ],
+   "want": "/d/ledger/ledger.db"
+  },
+  {
+   "name": "linux: direct state",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {
+    "DATUM_STATE_DIR": "/s"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [
+    "logs"
+   ],
+   "want": "/s/logs"
+  },
+  {
+   "name": "linux: another kind's xdg is not used",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {
+    "XDG_DATA_HOME": "/x/d"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/home/u/.config/photon-datum"
+  },
+  {
+   "name": "linux: the windows variables mean nothing here",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {
+    "APPDATA": "C:\\a"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "/home/u/.config/photon-datum"
+  },
+  {
+   "name": "linux: a component below the root",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "data",
+   "parts": [
+    "ledger"
+   ],
+   "want": "/home/u/.local/share/photon-datum/ledger"
+  },
+  {
+   "name": "linux: a file below a component",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [
+    "logs",
+    "litellm.log"
+   ],
+   "want": "/home/u/.local/state/photon-datum/logs/litellm.log"
+  },
+  {
+   "name": "linux: a standalone product has its own root",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {},
+   "layout": {
+    "root": "ledger",
+    "env_prefix": "LEDGER_"
+   },
+   "kind": "data",
+   "parts": [
+    "ledger.db"
+   ],
+   "want": "/home/u/.local/share/ledger/ledger.db"
+  },
+  {
+   "name": "linux: a standalone product's own variable",
+   "goos": "linux",
+   "home": "/home/u",
+   "env": {
+    "LEDGER_DATA_DIR": "/led",
+    "DATUM_DATA_DIR": "/other"
+   },
+   "layout": {
+    "root": "ledger",
+    "env_prefix": "LEDGER_"
+   },
+   "kind": "data",
+   "parts": [
+    "ledger.db"
+   ],
+   "want": "/led/ledger.db"
+  },
+  {
+   "name": "windows: config",
+   "goos": "windows",
+   "home": "C:\\Users\\u",
+   "env": {
+    "APPDATA": "C:\\Users\\u\\AppData\\Roaming",
+    "LOCALAPPDATA": "C:\\Users\\u\\AppData\\Local"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "C:\\Users\\u\\AppData\\Roaming\\photon-datum"
+  },
+  {
+   "name": "windows: data",
+   "goos": "windows",
+   "home": "C:\\Users\\u",
+   "env": {
+    "APPDATA": "C:\\Users\\u\\AppData\\Roaming",
+    "LOCALAPPDATA": "C:\\Users\\u\\AppData\\Local"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "data",
+   "parts": [
+    "ledger",
+    "ledger.db"
+   ],
+   "want": "C:\\Users\\u\\AppData\\Local\\photon-datum\\ledger\\ledger.db"
+  },
+  {
+   "name": "windows: state",
+   "goos": "windows",
+   "home": "C:\\Users\\u",
+   "env": {
+    "APPDATA": "C:\\Users\\u\\AppData\\Roaming",
+    "LOCALAPPDATA": "C:\\Users\\u\\AppData\\Local"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [
+    "logs"
+   ],
+   "want": "C:\\Users\\u\\AppData\\Local\\photon-datum\\state\\logs"
+  },
+  {
+   "name": "windows: no variables, from home",
+   "goos": "windows",
+   "home": "C:\\Users\\u",
+   "env": {},
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "C:\\Users\\u\\AppData\\Roaming\\photon-datum"
+  },
+  {
+   "name": "windows: direct beats all",
+   "goos": "windows",
+   "home": "C:\\Users\\u",
+   "env": {
+    "DATUM_STATE_DIR": "D:\\s"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "state",
+   "parts": [
+    "chat"
+   ],
+   "want": "D:\\s\\chat"
+  },
+  {
+   "name": "windows: xdg is not used",
+   "goos": "windows",
+   "home": "C:\\Users\\u",
+   "env": {
+    "XDG_CONFIG_HOME": "/x"
+   },
+   "layout": {
+    "root": "photon-datum",
+    "env_prefix": "DATUM_"
+   },
+   "kind": "config",
+   "parts": [],
+   "want": "C:\\Users\\u\\AppData\\Roaming\\photon-datum"
+  }
+ ]
+}
