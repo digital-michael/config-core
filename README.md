@@ -23,7 +23,7 @@ Seven programs each worked out the same folders, slightly differently: the ledge
 
 | | |
 |---|---|
-| **Owns** | the folder rule (`Layout`, `Env`, `Dir`, `Path`), the Photon Datum layout and its component names (`Paths`), the environment-file format (`ParseEnvironment`, `Lookup`) |
+| **Owns** | the folder rule (`Layout`, `Env`, `Dir`, `Path`), the Photon Datum layout and its component names (`Paths`), the environment-file format (`ParseEnvironment`, `Lookup`), and the one rule for what looks like a credential (`IsSecretName`, `IsSecretValue`, `SecretReason`; shared table `testdata/secret-names.json`) |
 | **Depends on** | the standard library only |
 | **Used by** | `mcp-common`, `ledger-core`, `mcp-local`, `mcp-agent`, `mcp-admin` and, through them, `ledger-server` |
 

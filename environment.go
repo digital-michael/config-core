@@ -12,19 +12,8 @@ import (
 // Format: one NAME=value per line; blank lines and lines starting with # are ignored; an optional "export " prefix is accepted; a
 // value may be wrapped in single or double quotes; nothing is expanded. A later line for the same name wins.
 //
-// A secret never comes from this file: a name that looks like a secret (KEY, TOKEN, SECRET, PASSWORD, CREDENTIAL) is reported and
-// ignored. Secrets live in the secrets folder (see the best practice BP-5).
-
-// IsSecretName says whether a variable name looks like it holds a secret.
-func IsSecretName(name string) bool {
-	u := strings.ToUpper(name)
-	for _, w := range []string{"KEY", "TOKEN", "SECRET", "PASSWORD", "PASSWD", "CREDENTIAL"} {
-		if strings.Contains(u, w) {
-			return true
-		}
-	}
-	return false
-}
+// A secret never comes from this file: a name or a value that looks like a secret (see secretrule.go) is reported and ignored. Secrets
+// live in the secrets folder (see the best practice BP-5).
 
 func validName(n string) bool {
 	if n == "" {
@@ -57,13 +46,13 @@ func ParseEnvironment(text string) (map[string]string, []string) {
 			problems = append(problems, fmt.Sprintf("line %d: not NAME=value", i+1))
 			continue
 		}
-		if IsSecretName(name) {
-			problems = append(problems, fmt.Sprintf("line %d: %s looks like a secret and is ignored: secrets belong in the secrets folder", i+1, name))
-			continue
-		}
 		value = strings.TrimSpace(value)
 		if len(value) >= 2 && (value[0] == '"' || value[0] == '\'') && value[len(value)-1] == value[0] {
 			value = value[1 : len(value)-1]
+		}
+		if why := SecretReason(name, value); why != "" {
+			problems = append(problems, fmt.Sprintf("line %d: %s looks like a secret (its %s) and is ignored: secrets belong in the secrets folder", i+1, name, why))
+			continue
 		}
 		vars[name] = value
 	}

@@ -20,12 +20,13 @@
 // # Non-goals
 //
 //   - Creating folders, setting modes or moving files: callers do that (a migration moves, a program creates what it writes).
-//   - Secrets. The environment file refuses secret-like names; secrets live in the secrets folder.
+//   - Secrets. The environment file refuses secret-like names and values; secrets live in the secrets folder.
 //   - Product vocabulary beyond the layout's component names.
 //
 // # Boundaries
 //
-// Owns: the folder rule, the Photon Datum layout and its component names, and the environment-file format.
+// Owns: the folder rule, the Photon Datum layout and its component names, the environment-file format, and the one rule for what looks like
+// a credential (a name or a value), shared with the editor extension through testdata/secret-names.json.
 // Depends on: the standard library only.
 // Used by: mcp-common, ledger-core, mcp-local, mcp-agent, mcp-admin and, through them, ledger-server.
 package configcore
