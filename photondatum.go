@@ -2,7 +2,7 @@ package configcore
 
 // PhotonDatum is the layout of the Photon Datum platform: the company is the root, never a product or platform name.
 //
-//	config  ~/.config/photon-datum/       models.json, agents/, gateway/, environment
+//	config  ~/.config/photon-datum/       models.json, agents/, gateway/, environment, features.json
 //	data    ~/.local/share/photon-datum/  ledger/, memory/, secrets/, profiles/, index/, audit/, mcp/<server>/
 //	state   ~/.local/state/photon-datum/  logs/, chat/, workspaces.json, mcp/<server>/, longrun-mode.state
 var PhotonDatum = Layout{Root: "photon-datum", EnvPrefix: "DATUM_"}
@@ -13,6 +13,7 @@ const (
 	AgentsName         = "agents"
 	GatewayName        = "gateway"
 	EnvironmentName    = "environment"
+	FeaturesFileName   = "features.json"
 	LedgerName         = "ledger"
 	LedgerFileName     = "ledger.db"
 	LedgerBackupsName  = "backups"
@@ -55,6 +56,10 @@ func (p Paths) AgentsDir() (string, error)       { return p.at(Config, AgentsNam
 func (p Paths) GatewayDir() (string, error)      { return p.at(Config, GatewayName) }
 func (p Paths) GatewayConfig() (string, error)   { return p.at(Config, GatewayName, "litellm.yaml") }
 func (p Paths) EnvironmentFile() (string, error) { return p.at(Config, EnvironmentName) }
+
+// FeaturesFile is the feature policy: which features the user has switched on or off. The user changes it, never a model, so the
+// file tools refuse to write it; a program reads it and never creates it.
+func (p Paths) FeaturesFile() (string, error) { return p.at(Config, FeaturesFileName) }
 
 // ---- data
 

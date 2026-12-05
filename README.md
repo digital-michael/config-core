@@ -31,7 +31,7 @@ Seven programs each worked out the same folders, slightly differently: the ledge
 
 | Kind | Folder (macOS and Linux) | Holds |
 |---|---|---|
-| config | `~/.config/photon-datum/` | `models.json`, `agents/`, `gateway/`, `environment` |
+| config | `~/.config/photon-datum/` | `models.json`, `agents/`, `gateway/`, `environment`, `features.json` |
 | data | `~/.local/share/photon-datum/` | `ledger/`, `memory/`, `secrets/`, `profiles/`, `index/`, `audit/`, `mcp/<server>/` |
 | state | `~/.local/state/photon-datum/` | `logs/`, `chat/`, `workspaces.json`, `mcp/<server>/`, `longrun-mode.state` |
 

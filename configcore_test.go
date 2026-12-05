@@ -79,6 +79,7 @@ func TestPhotonDatumLayout(t *testing.T) {
 		{"gateway dir", p.GatewayDir, cfg + "/gateway"},
 		{"gateway config", p.GatewayConfig, cfg + "/gateway/litellm.yaml"},
 		{"environment file", p.EnvironmentFile, cfg + "/environment"},
+		{"features file", p.FeaturesFile, cfg + "/features.json"},
 		{"ledger dir", p.LedgerDir, data + "/ledger"},
 		{"ledger db", p.LedgerDB, data + "/ledger/ledger.db"},
 		{"ledger backups", p.LedgerBackups, data + "/ledger/backups"},
